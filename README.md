@@ -50,7 +50,7 @@ See the design and results documents for SQL and captured output.
 After publishing this project, submit:
 
 ```text
-https://github.com/your-username/postgres-audit-hierarchy-lab
+https://github.com/jennifrancis03-bit/postgres-audit-hierarchy-lab
 ```
 
-Replace `your-username` with the GitHub account that owns the repository.
+This is the published repository for the assignment.
