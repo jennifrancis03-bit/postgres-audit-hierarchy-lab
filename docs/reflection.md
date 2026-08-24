@@ -1,0 +1,11 @@
+# Reflection
+
+This lab connected several database techniques that are often treated as separate concerns. I learned that audit logging is strongest when it is enforced inside PostgreSQL rather than left entirely to application code. The trigger receives every row-level INSERT, UPDATE, and DELETE event on the protected table. Recording both transition rows as JSONB makes the history useful for investigating what changed, who changed it, and when. The update example was especially clear because the old and new names could be compared directly.
+
+Recursive queries gave me a practical way to work with data that is naturally a tree while keeping the schema relational. The adjacency-list design stores only each category and its immediate parent. The recursive CTE then supplies the traversal logic: an anchor query finds roots, and a recursive member repeatedly finds children. Carrying a level and path through the CTE makes the final result readable and shows how a query can construct structure from simple rows. I also learned that production trees may need safeguards such as cycle prevention and indexes on `parent_id`.
+
+Flyway demonstrated why schema changes should be versioned. Migration files provide a shared, ordered history that can be applied consistently to development, test, and production environments. Flyway's schema history table gives the team visibility into what has run. This is more reliable than making undocumented manual changes, and it encourages additive follow-up migrations instead of editing history that another environment may already have applied.
+
+Least-privilege security made the operational impact of roles concrete. Separating `app_read` from `app_write` means a reporting process does not automatically gain the ability to alter data. Avoiding a superuser account also limits the damage caused by leaked application credentials. In a real deployment, I would additionally manage passwords through a secret store and grant privileges to specific application schemas.
+
+The topic I found most useful was audit logging. It creates accountability with relatively little application complexity and supports debugging, compliance, and incident investigation. Together, the four practices make the database easier to understand, change safely, and protect.
